@@ -1,0 +1,977 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-identity-api
+  labels:
+    app: identity-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: identity-api
+  template:
+    metadata:
+      name: identity-api
+      labels:
+        app: identity-api
+    spec:
+      containers:
+        - name: identity-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/identity-api:1.0.170
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+            - name: FeatureManagement__StoreUserActivated
+              value: "true"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-identity-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: identity-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-identity-api
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-body-size: 500m
+    kubernetes.io/ingress.class: nginx
+    
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-identity.momentup.com
+      secretName: tls-secret-identity
+  ingressClassName: nginx
+  rules:
+    - host: sm-identity.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-identity-api
+                port:
+                  number: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-identity-api-grpc
+  labels:
+    app: identity-api-grpc
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: identity-api-grpc
+  template:
+    metadata:
+      name: identity-api-grpc
+      labels:
+        app: identity-api-grpc
+    spec:
+      containers:
+        - name: identity-api-grpc
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/identity-api-grpc:1.0.20
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-identity-api-grpc
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: identity-api-grpc
+  ports:
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8081
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-identity-api-grpc
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    nginx.ingress.kubernetes.io/grpc-backend: 'true'
+    nginx.ingress.kubernetes.io/proxy-body-size: 500m
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "500"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "500"
+    nginx.ingress.kubernetes.io/use-http2: "true"
+    kubernetes.io/ingress.class: nginx
+    
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-identity-grpc.momentup.com
+      secretName: tls-secret-identity-grpc
+  ingressClassName: nginx
+  rules:
+    - host: sm-identity-grpc.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-identity-api-grpc
+                port:
+                  number: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-identity-consumer
+  labels:
+    app: identity-consumer
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: identity-consumer
+  template:
+    metadata:
+      name: identity-consumer
+      labels:
+        app: identity-consumer
+    spec:
+      containers:
+        - name: identity-consumer
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/identity-consumer:1.0.46
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: RELEASE_TYPE
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-classifieds-api
+  labels:
+    app: classifieds-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: classifieds-api
+  template:
+    metadata:
+      name: classifieds-api
+      labels:
+        app: classifieds-api
+    spec:
+      containers:
+        - name: classifieds-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/classified-ad-api:1.0.294
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-classifieds-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: classifieds-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-classifieds-api
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-body-size: 500m
+    kubernetes.io/ingress.class: nginx
+    
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-listings.momentup.com
+      secretName: tls-secret-classified
+  ingressClassName: nginx
+  rules:
+    - host: sm-listings.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: service-classifieds-api
+                port:
+                  number: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-classifieds-api-grpc
+  labels:
+    app: classifieds-api-grpc
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: classifieds-api-grpc
+  template:
+    metadata:
+      name: classifieds-api-grpc
+      labels:
+        app: classifieds-api-grpc
+    spec:
+      containers:
+        - name: classifieds-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/classified-ad-api-grpc:1.0.21
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-classifieds-api-grpc
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: classifieds-api-grpc
+  ports:
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8081
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-classifieds-api-grpc
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    nginx.ingress.kubernetes.io/grpc-backend: 'true'
+    nginx.ingress.kubernetes.io/proxy-body-size: 500m
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "500"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "500"
+    nginx.ingress.kubernetes.io/use-http2: "true"
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-listings-grpc.momentup.com
+      secretName: tls-secret-classified-grpc
+  ingressClassName: nginx
+  rules:
+    - host: sm-listings-grpc.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: service-classifieds-api-grpc
+                port:
+                  number: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-classifieds-consumer
+  labels:
+    app: classifieds-consumer
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: classifieds-consumer
+  template:
+    metadata:
+      name: classifieds-consumer
+      labels:
+        app: classifieds-consumer
+    spec:
+      containers:
+        - name: classifieds-consumer
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/classified-ad-consumer:1.0.45
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: RELEASE_TYPE
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-payments-api
+  labels:
+    app: payments-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments-api
+  template:
+    metadata:
+      name: payments-api
+      labels:
+        app: payments-api
+    spec:
+      containers:
+        - name: payments-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/payment-api:1.0.41
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-payments-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: payments-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-payment-api
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-payment.momentup.com
+      secretName: tls-secret-payment
+  ingressClassName: nginx
+  rules:
+    - host: sm-payment.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: service-payments-api
+                port:
+                  number: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-payments-api-grpc
+  labels:
+    app: payments-api-grpc
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments-api-grpc
+  template:
+    metadata:
+      name: payments-api-grpc
+      labels:
+        app: payments-api-grpc
+    spec:
+      containers:
+        - name: payments-api-grpc
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/payment-api-grpc:1.0.9
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-payments-api-grpc
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: payments-api-grpc
+  ports:
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8081
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-payment-api-grpc
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    nginx.ingress.kubernetes.io/grpc-backend: 'true'
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/use-http2: "true"
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-payment-grpc.momentup.com
+      secretName: tls-secret-payment-grpc
+  ingressClassName: nginx
+  rules:
+    - host: sm-payment-grpc.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: service-payments-api-grpc
+                port:
+                  number: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-contents-api
+  labels:
+    app: contents-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: contents-api
+  template:
+    metadata:
+      name: contents-api
+      labels:
+        app: contents-api
+    spec:
+      containers:
+        - name: contents-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/content-api:1.0.106
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-contents-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: contents-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-content-api
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-content.momentup.com
+      secretName: tls-secret-content
+  ingressClassName: nginx
+  rules:
+    - host: sm-content.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-contents-api
+                port:
+                  number: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-socials-api
+  labels:
+    app: socials-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: socials-api
+  template:
+    metadata:
+      name: socials-api
+      labels:
+        app: socials-api
+    spec:
+      containers:
+        - name: socials-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/social-api:1.0.169
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-socials-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: socials-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-social-api
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-social.momentup.com
+      secretName: tls-secret-social
+  ingressClassName: nginx
+  rules:
+    - host: sm-social.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-socials-api
+                port:
+                  number: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-social-consumer
+  labels:
+    app: social-consumer
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: social-consumer
+  template:
+    metadata:
+      name: social-consumer
+      labels:
+        app: social-consumer
+    spec:
+      containers:
+        - name: social-consumer
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/social-consumer:1.0.74
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: RELEASE_TYPE
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-notifications-api
+  labels:
+    app: notifications-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notifications-api
+  template:
+    metadata:
+      name: notifications-api
+      labels:
+        app: notifications-api
+    spec:
+      containers:
+        - name: notifications-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/notification-api:1.0.53
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-notifications-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: notifications-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-notification-api
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-notification.momentup.com
+      secretName: tls-secret-notification
+  ingressClassName: nginx
+  rules:
+    - host: sm-notification.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-notifications-api
+                port:
+                  number: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-notification-consumer
+  labels:
+    app: notification-consumer
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-consumer
+  template:
+    metadata:
+      name: notification-consumer
+      labels:
+        app: notification-consumer
+    spec:
+      containers:
+        - name: notification-consumer
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/notification-consumer:1.0.65
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: RELEASE_TYPE
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-media-consumer
+  labels:
+    app: media-consumer
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: media-consumer
+  template:
+    metadata:
+      name: media-consumer
+      labels:
+        app: media-consumer
+    spec:
+      containers:
+        - name: media-consumer
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/media-consumer:1.0.23
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: RELEASE_TYPE
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-classified-ad-cron
+  labels:
+    app: classified-ad-cron
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: classified-ad-cron
+  template:
+    metadata:
+      name: classified-ad-cron
+      labels:
+        app: classified-ad-cron
+    spec:
+      containers:
+        - name: classified-ad-cron
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/classified-ad-cron:1.0.25
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-classified-ad-cron
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: classified-ad-cron
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-classified-ad-cron
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-listings-cron.momentup.com
+      secretName: tls-secret-notification
+  ingressClassName: nginx
+  rules:
+    - host: sm-listings-cron.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-classified-ad-cron
+                port:
+                  number: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-motopark-api
+  labels:
+    app: motopark-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: motopark-api
+  template:
+    metadata:
+      name: motopark-api
+      labels:
+        app: motopark-api
+    spec:
+      containers:
+        - name: motopark-api
+          image: 654654304476.dkr.ecr.eu-central-1.amazonaws.com/motopark-api:1.0.33
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-motopark-api
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '8080'
+spec:
+  selector:
+    app: motopark-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-motopark-api
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: sadecemotor-development
+spec:
+  tls:
+    - hosts:
+        - sm-motopark.momentup.com
+      secretName: tls-secret-motopark
+  ingressClassName: nginx
+  rules:
+    - host: sm-motopark.momentup.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-motopark-api
+                port:
+                  number: 80
+---

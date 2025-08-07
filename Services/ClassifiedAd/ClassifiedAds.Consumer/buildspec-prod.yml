@@ -1,0 +1,28 @@
+version: 0.2
+run-as: root
+ 
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin 654654231844.dkr.ecr.eu-central-1.amazonaws.com
+      - REPOSITORY_URI=654654231844.dkr.ecr.eu-central-1.amazonaws.com/class-consumer
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${COMMIT_HASH:=latest}
+      - nr_env=prod
+      - sed -i "s|ARG NR_ENV|ARG NR_ENV=${nr_env}|g" Services/ClassifiedAd/ClassifiedAds.Consumer/Dockerfile
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Building the Docker image... 
+      - docker build --build-arg NR_ENV=$nr_env -t class-consumer:$IMAGE_TAG -f Services/ClassifiedAd/ClassifiedAds.Consumer/Dockerfile .
+      - docker tag class-consumer:$IMAGE_TAG 654654231844.dkr.ecr.eu-central-1.amazonaws.com/class-consumer:$IMAGE_TAG    
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker image...
+      - docker push 654654231844.dkr.ecr.eu-central-1.amazonaws.com/class-consumer:$IMAGE_TAG
+      - echo Writing image definitions file...
+      - printf '[{"name":"%s","imageUri":"%s"}]' class-consumer 654654231844.dkr.ecr.eu-central-1.amazonaws.com/class-consumer:$IMAGE_TAG > imagedefinitions.json
+artifacts:
+    files: imagedefinitions.json

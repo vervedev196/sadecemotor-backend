@@ -1,0 +1,216 @@
+syntax = "proto3";
+option csharp_namespace = "SadeceMotor.Shared.Protos";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "Protos/DecimalValue.proto";
+import "google/protobuf/empty.proto";
+
+service ClassifiedAdService {
+  rpc ChangeStatus (ChangeStatusRequest) returns (ChangeStatusResponse);
+  rpc GetCartInfoByClassifiedId (GetCartInfoByClassifiedIdRequest) returns (GetCartInfoByClassifiedIdResponse);
+  rpc GetLocationInfo (GetLocationInfoRequest) returns (GetLocationInfoResponse);
+  rpc GetActiveClassifiedAdCount (GetActiveClassifiedAdCountRequest) returns (GetActiveClassifiedAdCountResponse);
+  rpc AnyComplaintByCustomers (AnyComplaintByCustomersRequest) returns (AnyComplaintByCustomersResponse);
+  rpc GetAccountClassifiedAds (GetAccountClassifiedAdsRequest) returns (GetAccountClassifiedAdsCollectionResponse);
+  rpc GetAccountIdsHaveAcceleratePackage(google.protobuf.Empty) returns (GetAccountIdsHaveAcceleratePackageResponse);
+  rpc GetAcceleratePackagesByAccountId (GetAcceleratePackagesByAccountIdRequest) returns (GetAcceleratePackagesByAccountIdResponse);
+  rpc GetClassifiedAdSummary (GetClassifiedAdSummaryRequest) returns (GetClassifiedAdSummaryResponse);
+  rpc GetAccountClassifiedAdCount (GetAccountClassifiedAdCountRequest) returns (GetAccountClassifiedAdCountResponse);
+  rpc GetAccountsByFavoriteClassifiedAdId(GetAccountsByFavoriteClassifiedAdIdRequest) returns (GetAccountsByFavoriteClassifiedAdIdResponse);
+  rpc GetClassifiedAdDashboard(GetClassifiedAdDashboardRequest) returns (GetClassifiedAdDashboardResponse);
+  rpc GetClassifiedAdByNumber(GetClassifiedAdByNumberRequest) returns (GetClassifiedAdByNumberResponse);
+}
+
+message GetClassifiedAdByNumberRequest {
+  int32 ClassifiedAdNumber = 1;
+}
+
+message GetClassifiedAdByNumberResponse {
+  string ClassifiedAdId = 1;
+  string Title = 2;
+  int32 ClassifiedAdNumber = 3;
+  repeated string Images = 4;
+  repeated string Tags = 5;
+  DecimalValue Price = 6;
+  string Currency = 7;
+  string Url = 8;
+  string Slug = 9;
+}
+
+message GetClassifiedAdDashboardRequest
+{
+}
+
+message GetClassifiedAdDashboardResponse
+{
+  int32 TotalCount = 1;
+  int32 WeekCount = 2;
+  int32 WeekPercentage = 3;
+  repeated int32 MonthlyCount = 4;
+  int32 AccelerateTotalCount = 5;
+  int32 AccelerateWeekCount = 6;
+  int32 AccelerateWeekPercentage = 7;
+}
+
+message ChangeStatusRequest{
+  enum LISTING_STATUS {
+    ACTIVE = 0;
+    PASSIVE = 1;
+    DELETE = 2;
+  }
+  string ListingId = 1;
+  LISTING_STATUS Status = 2;
+  string Reason = 3;
+  string ChangedBy = 4;
+}
+
+message ChangeStatusResponse{
+  bool Result = 1;
+  optional google.protobuf.StringValue Error = 2;
+}
+
+message GetCartInfoByClassifiedIdRequest {
+  string ClassifiedId = 1;
+}
+
+message GetCartInfoByClassifiedIdResponse {
+  repeated GetCartInfoByClassifiedId CartInfo = 1;
+}
+
+message GetCartInfoByClassifiedId {
+  DecimalValue Amount = 1;
+  string Currency = 2;
+  int32 Quantity = 3;
+  string ItemName = 4;
+  string ItemId = 5;
+  string ItemProductId = 6;
+}
+
+message GetLocationInfoRequest {
+  string CityId = 1;
+  string TownId = 2;
+}
+
+message GetLocationInfoResponse {
+  string CityName = 1;
+  string TownName = 2;
+}
+
+message GetActiveClassifiedAdCountRequest{
+  repeated string AccountIds = 1;
+}
+
+message CustomerClassifiedAd{
+  string CustomerId = 1;
+  int32 ClassifiedAdCount = 2;
+}
+
+message GetActiveClassifiedAdCountResponse{
+  repeated  CustomerClassifiedAd customerClassifiedAd = 1;
+}
+
+message AnyComplaintByCustomersRequest{
+  repeated string AccountIds = 1;
+}
+
+message AnyComplaintByCustomers{
+  string CustomerId = 1;
+  bool HasComplaint = 2;
+}
+
+message AnyComplaintByCustomersResponse{
+  repeated AnyComplaintByCustomers anyComplaintByCustomer = 1;
+}
+
+message GetAccountClassifiedAdsRequest {
+  string AccountId = 1;
+}
+
+message GetAccountClassifiedAdsCollectionResponse {
+  repeated GetAccountClassifiedAdsResponse ClassifiedAds = 1;
+}
+
+message GetAccountClassifiedAdsResponse {
+  string ClassifiedAdId = 1;
+  string Title = 2;
+  int32 ClassifiedAdNumber = 3;
+  repeated string Images = 4;
+  repeated string Tags = 5;
+  DecimalValue Price = 6;
+  string Currency = 7;
+  string Url = 8;
+  string Slug = 9;
+}
+
+message GetAcceleratePackagesByAccountIdRequest{
+  string AccountId = 1;
+}
+
+message AcceleratePackagesByAccountId{
+  string AcceleratePackageId = 1;
+  string ClassifiedAdId = 2;
+  string AcceleratePackageName = 3;
+  google.protobuf.Timestamp AcceleratePackegeEndTime = 4;
+  string AcceleratePackagePeriod = 5;
+  ACCELERATE_PLACE AcceleratePlace = 6;
+  string Id = 7;
+  ACCELERATE_STATUS Status = 8;
+}
+
+message GetAcceleratePackagesByAccountIdResponse{
+  repeated  AcceleratePackagesByAccountId AcceleratedPackages = 1;
+}
+
+message GetClassifiedAdSummaryRequest {
+  string ClassifiedAdId = 1;
+}
+
+message GetClassifiedAdSummaryResponse {
+  string Id = 1;
+  string Status = 2;
+  string CommunicationPreference = 3;
+}
+
+message GetAccountIdsHaveAcceleratePackageResponse{
+  repeated string AccountIds = 1;
+}
+
+message GetAccountClassifiedAdCountRequest{
+  string AccountId = 1;
+}
+
+message GetAccountClassifiedAdCountResponse{
+  int32 Count = 1;
+  int32 ActiveCount = 2;
+  int32 PassiveCount = 3;
+}
+
+enum ACCELERATE_PLACE {
+  ShowInExplore = 0;
+  Showcase = 1;
+  ShowInCategoryPage = 2;
+  ShowAtTop = 3;
+  MakeDifferent = 4;
+  ExtraClassifiedAdQuota = 5;
+}
+
+enum ACCELERATE_STATUS {
+  PendingPayment = 0;
+  Active = 1;
+  Ended = 2;
+}
+
+message GetAccountsByFavoriteClassifiedAdIdRequest{
+  string ClassifiedAdId = 1;
+}
+
+message GetAccountsByFavoriteClassifiedAdIdResponse{
+  repeated GetAccountsByFavoriteClassifiedAdId Accounts = 1;
+}
+
+message GetAccountsByFavoriteClassifiedAdId{
+  string AccountId = 1;
+  bool IsPushEnabled = 2;
+  bool IsEmailEnabled = 3;
+}

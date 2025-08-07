@@ -1,0 +1,6 @@
+@ClassifiedAds.API.Grpc_HostAddress = http://localhost:5097
+
+GET {{ClassifiedAds.API.Grpc_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,7 @@
+using Content.API.Data.Entities;
+using Content.API.Data.Interfaces;
+using SadeceMotor.Shared.EntityFramework.Abstractions;
+
+namespace Content.API.Data.Repositories;
+
+public class CertificateRepository(ApplicationDbContext dbContext) : GenericRepository<ApplicationDbContext, Certificate>(dbContext), ICertificateRepository {}

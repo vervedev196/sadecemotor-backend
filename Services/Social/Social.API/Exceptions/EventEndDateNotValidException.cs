@@ -1,0 +1,5 @@
+using SadeceMotor.Shared.Exceptions;
+
+namespace Social.API.Exceptions;
+
+public class EventEndDateNotValidException(string message) : BaseException(StatusCodes.Status400BadRequest, message);

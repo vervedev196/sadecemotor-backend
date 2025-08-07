@@ -1,0 +1,212 @@
+syntax = "proto3";
+option csharp_namespace = "SadeceMotor.Shared.Protos";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "Protos/DecimalValue.proto";
+
+service IdentityService {
+  rpc GetClassifiedAdQuota (GetAccountClassifiedAdQuotaRequest) returns (GetAccountClassifiedAdQuotaResponse);
+  rpc GetAccountsSummary (GetAccountsSummaryRequest) returns (GetAccountsSummaryResponse);
+  rpc GetAccountsSummaryByEmail (GetAccountsSummaryByEmailRequest) returns (GetAccountsSummaryByEmailResponse);
+  rpc GetAccountsSummaryByEmailOrAccount (GetAccountsSummaryByEmailOrAccountRequest) returns (GetAccountsSummaryByEmailOrAccountResponse);
+  rpc GetAccountById(GetAccountByIdRequest) returns (GetAccountByIdResponse);
+  rpc GetAccountDetailById(GetAccountDetailByIdRequest) returns (GetAccountDetailByIdResponse);
+  rpc GetPaymentCartInfoForAccountPackage(GetPaymentCartInfoForAccountPackageRequest) returns (GetPaymentCartInfoForAccountPackageResponse);
+  rpc GetMultipleAccountByIds(GetMultipleAccountByIdsRequest) returns (GetMultipleAccountByIdsResponse);
+  rpc GetIdentityDashboard(GetIdentityDashboardRequest) returns (GetIdentityDashboardResponse);
+  rpc GetAccountsBySearch(GetAccountsBySearchRequest) returns (GetAccountsBySearchResponse);
+  rpc GetAccountAttributes(GetAccountAttributesById) returns (GetAccountAttributesResponse);
+}
+
+message GetAccountsBySearchRequest
+{
+  string SearchKey = 1;
+}
+
+message GetAccountsBySearchResponse
+{
+  repeated MultipleAccountByIds Accounts = 1;
+}
+
+message GetIdentityDashboardRequest
+{
+}
+
+message GetIdentityDashboardResponse
+{
+  int32 TotalCount = 1;
+  int32 WeekCount = 2;
+  int32 WeekPercentage = 3;
+  repeated int32 MonthlyCount = 4;
+  repeated int32 FemaleMonthlyCount = 5;
+  repeated int32 MaleMonthlyCount = 6;
+}
+
+message GetAccountClassifiedAdQuotaRequest
+{
+  string AccountId = 1;
+}
+
+message GetAccountClassifiedAdQuotaResponse
+{
+  int32 Quota = 1;
+}
+
+message GetAccountsSummaryRequest
+{
+  repeated string AccountIds = 1;
+}
+
+message GetAccountsSummaryResponse
+{
+  repeated AccountSummary Accounts = 1;
+}
+
+message AccountSummary
+{
+  string AccountId = 1;
+  string ImageUrl = 2;
+  string UserName = 3;
+}
+
+message GetAccountsSummaryByEmailRequest
+{
+  string AccountEmail = 1;
+}
+
+message GetAccountsSummaryByEmailResponse
+{
+  string AccountId = 1;
+  string ImageUrl = 2;
+  string UserName = 3;
+  string AccountEmail = 4;
+  string FirstName = 5;
+  string LastName = 6;
+}
+
+message GetAccountsSummaryByEmailOrAccountRequest
+{
+  string SearchText = 1;
+}
+
+message GetAccountsSummaryByEmailOrAccountResponse
+{
+  string AccountId = 1;
+  string ImageUrl = 2;
+  string UserName = 3;
+  string AccountEmail = 4;
+  string FirstName = 5;
+  string LastName = 6;
+}
+
+message GetAccountByIdRequest
+{
+  string AccountId = 1;
+}
+
+message GetAccountAttributesById{
+  string AccountId = 1;
+}
+
+message GetAccountByIdResponse
+{
+  string AccountId = 1;
+  string Email = 2;
+  string UserName = 3;
+  string FirstName = 4;
+  string LastName = 5;
+  string ImageUrl = 6;
+  string CoverUrl = 7;
+  string Phone = 8;
+  string AccountType = 9;
+  repeated AccountPackageSummary AccountPackages = 10;
+  google.protobuf.Timestamp CreatedUtc = 11;
+}
+
+message GetAccountDetailByIdRequest
+{
+  string AccountId = 1;
+}
+
+message GetAccountDetailByIdResponse
+{
+  string AccountId = 1;
+  string Email = 2;
+  string UserName = 3;
+  string FirstName = 4;
+  string LastName = 5;
+  string ImageUrl = 6;
+  string CoverUrl = 7;
+  string Phone = 8;
+  string AccountType = 9;
+  repeated AccountPackageSummary AccountPackages = 10;
+  google.protobuf.Timestamp CreatedUtc = 11;
+  optional string Address = 12;
+  optional string CityId = 13;
+  optional string TownId = 14;
+  optional string TaxNumber = 15;
+  optional string IdentityNumber = 16;
+  optional string CompanyName = 17;
+}
+
+message AccountPackageSummary
+{
+  string AccountPackageId = 1;
+  string PackageId = 2;
+  string PackageName = 3;
+}
+
+message GetMultipleAccountByIdsRequest
+{
+  repeated string AccountIds = 1;
+}
+
+message MultipleAccountByIds
+{
+  string AccountId = 1;
+  string Email = 2;
+  optional string FirstName = 3;
+  optional string LastName = 4;
+  optional string PhoneNumber = 5;
+  string UserName = 6;
+  string ProfileImageUrl = 7;
+}
+
+message GetMultipleAccountByIdsResponse
+{
+  repeated MultipleAccountByIds Accounts = 1;
+}
+
+message GetPaymentCartInfoForAccountPackageRequest
+{
+  string AccountId = 1;
+  string AccountPackageId = 2;
+}
+
+message GetPaymentCartInfoForAccountPackageResponse
+{
+  repeated GetPaymentCartInfoForAccountPackage CartInfo = 1;
+}
+
+message GetPaymentCartInfoForAccountPackage {
+  DecimalValue Amount = 1;
+  string Currency = 2;
+  int32 Quantity = 3;
+  string ItemName = 4;
+  string ItemId = 5;
+  string ItemProductId = 6;
+}
+
+
+message GetAccountAttributesResponse {
+  repeated AccountAttributes Attributes = 1;
+}
+
+message AccountAttributes {
+  string Scope = 1;
+  string Key = 2;
+  string ValueType = 3;
+  string Value = 4;
+}
+

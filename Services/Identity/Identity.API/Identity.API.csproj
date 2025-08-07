@@ -1,0 +1,97 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+    <PropertyGroup>
+        <NoWarn>CS8618</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+        <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="3.7.300" />
+        <PackageReference Include="DeviceDetector.NET" Version="6.3.3" />
+        <PackageReference Include="Google.Apis.Auth" Version="1.68.0" />
+        <PackageReference Include="Grpc.AspNetCore" Version="2.62.0" />
+        <PackageReference Include="Grpc.AspNetCore.Server.Reflection" Version="2.62.0" />
+        <PackageReference Include="Grpc.Tools" Version="2.64.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="IdentityServer4" Version="4.1.2" />
+        <PackageReference Include="LinqKit" Version="1.2.5" />
+        <PackageReference Include="MassTransit.RabbitMQ" Version="8.2.5" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.7" />
+        <PackageReference Include="Microsoft.FeatureManagement.AspNetCore" Version="3.4.0" />
+        <PackageReference Include="RedLock" Version="9.0.1" />
+        <PackageReference Include="Serilog.AspNetCore" Version="8.0.1" />
+        <PackageReference Include="Serilog.Enrichers.Environment" Version="2.3.0" />
+        <PackageReference Include="Serilog.Enrichers.Thread" Version="3.1.0" />
+        <PackageReference Include="Serilog.Sinks.Seq" Version="7.0.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Newtonsoft" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="6.5.0" />
+        <PackageReference Include="OpenTelemetry" Version="1.7.0" />
+        <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.7.0" />
+        <PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.7.0-rc.1" />
+        <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.7.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.7.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Shared\SadeceMotor.Shared.Messaging.JetIYS\SadeceMotor.Shared.Messaging.JetIYS.csproj" />
+        <ProjectReference Include="..\..\..\Shared\SadeceMotor.Shared.Messaging.JetSMS\SadeceMotor.Shared.Messaging.JetSMS.csproj" />
+        <ProjectReference Include="..\Identity.Data.ElasticSearch\Identity.Data.ElasticSearch.csproj" />
+        <ProjectReference Include="..\Identity.Data.Relational\Identity.Data.Relational.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="Assets\EmailTemplates\PhoneNumber\PhoneConfirmation.html" />
+      <Content Include="Assets\EmailTemplates\PhoneNumber\PhoneConfirmation.html">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <None Remove="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationPreProduction.html" />
+      <Content Include="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationPreProduction.html">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <None Remove="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationProduction.html" />
+      <Content Include="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationProduction.html">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <None Remove="Assets\EmailTemplates\Login\LoginVerification.html" />
+      <Content Include="Assets\EmailTemplates\Login\LoginVerification.html">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <None Remove="Assets\EmailTemplates\Login\LoginVerificationPreProduction.html" />
+      <Content Include="Assets\EmailTemplates\Login\LoginVerificationPreProduction.html">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <None Remove="Assets\EmailTemplates\Login\LoginVerificationProduction.html" />
+      <Content Include="Assets\EmailTemplates\Login\LoginVerificationProduction.html">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+        <None Remove="Assets\EmailTemplates\Email\EmailVerification.html" />
+        <Content Include="Assets\EmailTemplates\Email\EmailVerification.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\Email\EmailVerificationPreProduction.html" />
+        <Content Include="Assets\EmailTemplates\Email\EmailVerificationPreProduction.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\Email\EmailVerificationProduction.html" />
+        <Content Include="Assets\EmailTemplates\Email\EmailVerificationProduction.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+</Project>

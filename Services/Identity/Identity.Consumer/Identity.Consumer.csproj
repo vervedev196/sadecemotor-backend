@@ -1,0 +1,73 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MassTransit.Newtonsoft" Version="8.2.5" />
+        <PackageReference Include="MassTransit.RabbitMQ" Version="8.2.5"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="8.0.0"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0"/>
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0"/>
+        <PackageReference Include="Serilog.AspNetCore" Version="8.0.1"/>
+        <PackageReference Include="Serilog.Enrichers.Environment" Version="2.3.0"/>
+        <PackageReference Include="Serilog.Enrichers.Thread" Version="3.1.0"/>
+        <PackageReference Include="Serilog.Sinks.Seq" Version="7.0.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Shared\SadeceMotor.Shared.EntityFramework\SadeceMotor.Shared.EntityFramework.csproj"/>
+        <ProjectReference Include="..\..\..\Shared\SadeceMotor.Shared.Messaging.JetSMS\SadeceMotor.Shared.Messaging.JetSMS.csproj" />
+        <ProjectReference Include="..\..\..\Shared\SadeceMotor.Shared\SadeceMotor.Shared.csproj"/>
+        <ProjectReference Include="..\Identity.Data.ElasticSearch\Identity.Data.ElasticSearch.csproj"/>
+        <ProjectReference Include="..\Identity.Data.Relational\Identity.Data.Relational.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="appsettings.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="appsettings.Development.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="appsettings.PreProduction.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <Content Include="..\..\..\.dockerignore">
+            <Link>.dockerignore</Link>
+            <DependentUpon>Dockerfile</DependentUpon>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Remove="Assets\EmailTemplates\PhoneNumber\PhoneConfirmation.html" />
+        <Content Include="Assets\EmailTemplates\PhoneNumber\PhoneConfirmation.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationPreProduction.html" />
+        <Content Include="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationPreProduction.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationProduction.html" />
+        <Content Include="Assets\EmailTemplates\PhoneNumber\PhoneConfirmationProduction.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\Login\LoginVerification.html" />
+        <Content Include="Assets\EmailTemplates\Login\LoginVerification.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\Login\LoginVerificationPreProduction.html" />
+        <Content Include="Assets\EmailTemplates\Login\LoginVerificationPreProduction.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Remove="Assets\EmailTemplates\Login\LoginVerificationProduction.html" />
+        <Content Include="Assets\EmailTemplates\Login\LoginVerificationProduction.html">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+</Project>

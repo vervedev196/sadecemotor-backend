@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-identity-api
+  namespace: development
+  labels:
+    app: identity-api
+  annotations:
+    prometheus.io/port: "8080"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: identity-api
+  template:
+    metadata:
+      name: identity-api
+      labels:
+        app: identity-api
+    spec:
+      containers:
+        - name: identity-api
+          image: identity.api
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - mountPath: /app/appsettings.k8s.json
+              name: identity-api-volume
+              subPath: appsettings.k8s.json
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            successThreshold: 1
+            failureThreshold: 1
+          
+        - name: identity-db
+          image: postgres:16.1-alpine3.19
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: POSTGRES_PASSWORD
+              value: postgres
+          livenessProbe:
+            tcpSocket:
+              port: 5432
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            successThreshold: 1
+            failureThreshold: 1
+      restartPolicy: Always
+      volumes:
+        - name: identity-api-volume
+          configMap:
+            name: configmap-identity-api

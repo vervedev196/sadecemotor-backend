@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap-identity-api
+  namespace: development
+data:
+  appsettings.k8s.json: |-
+    {
+      "Logging": {
+        "LogLevel": {
+          "Default": "Information",
+          "Microsoft.AspNetCore": "Warning"
+        }
+      },
+      "ConnectionStrings": {
+        "db": "Host=localhost;User Id=postgres;Password=postgres;Database=identity-db;"
+      }
+    }
+
+
+  

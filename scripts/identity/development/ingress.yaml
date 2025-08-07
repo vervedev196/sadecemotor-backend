@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-identity-api
+  namespace: development
+  annotations:
+    nginx.ingress.kubernetes.io/x-forwarded-prefix: "/identity"
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/use-regex: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: dev.momentup.com
+      http:
+        paths:
+          - path: /identity/?(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: service-identity-api
+                port:
+                  number: 80
+                

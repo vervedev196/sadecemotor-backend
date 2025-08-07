@@ -1,0 +1,165 @@
+syntax = "proto3";
+option csharp_namespace = "SadeceMotor.Shared.Protos";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "Protos/DecimalValue.proto";
+
+service PaymentService {
+  rpc MakeThreeDPayment (ThreeDPayment) returns (PaymentResponse);
+  rpc AddCustomer(DealerCustomer) returns (AddCustomerResponse);
+  rpc AddCard(DealerCard) returns (AddCardResponse);
+  rpc GetCardsByCustomer(GetCardsByCustomerRequest) returns (GetCardsByCustomerResponse);
+  rpc GetAccountPayments(GetAccountPaymentsRequest) returns (GetAccountPaymentsResponse);
+}
+
+message ThreeDPayment {
+  string CardHolderFullName = 1;
+  string CardNumber = 2;
+  string ExpMonth = 3;
+  string ExpYear = 4;
+  string CvcNumber = 5;
+  string CardToken = 6;
+  DecimalValue Amount = 7;
+  string Currency = 8;
+  google.protobuf.Int32Value InstallmentNumber = 9;
+  string ClientIP = 10;
+  optional string SubMerchantName = 11;
+  optional string OtherTrxCode = 12;
+  int32 IsPoolPayment = 13;
+  int32 IsTokenized = 14;
+  int32 IsPreAuth = 15;
+  google.protobuf.Int32Value IntegratorId = 16;
+  string Software = 17;
+  optional string Description = 18;
+  int32 ReturnHash = 19;
+  string RedirectUrl = 20;
+  int32 RedirectType = 21;
+  optional BuyerInformation BuyerInformation = 22;
+  CustomerInformation CustomerInformation = 23;
+  string CustomerId = 24; 
+  int32 TransactionType = 25; 
+  string CartId = 26; 
+}
+
+message BuyerInformation {
+  optional string BuyerFullName = 1;
+  optional string BuyerEmail = 2;
+  optional string BuyerGsmNumber = 3;
+  optional string BuyerAddress = 4;
+}
+
+message CustomerInformation {
+  int32 DealerCustomerId = 1;
+  string CustomerCode = 2;
+  string FirstName = 3;
+  optional string LastName = 4;
+  google.protobuf.Int32Value Gender = 5;
+  optional google.protobuf.Timestamp BirthDate = 6;
+  optional string GsmNumber = 7;
+  optional string Email = 8;
+  optional string Address = 9;
+  optional string CardName = 10;
+}
+
+message PaymentResponse {
+  string Url = 1;
+  string CodeForHash = 2;
+  string Error = 3;
+}
+
+message AddCustomerResponse {
+  Customer DealerCustomer = 1;
+  int32 CardListCount = 2;
+  repeated Card CardList = 3;
+  string Error = 4;
+}
+
+message AddCardResponse {
+  DealerCard DealerCustomer = 1;
+  int32 CardListCount = 2;
+  repeated Card CardList = 3;
+  string Error = 4;
+}
+
+message DealerCustomer {
+  int32 DealerCustomerId = 1;
+  string CustomerCode = 2;
+  string Password = 3;
+  string FirstName = 4;
+  optional string LastName = 5;
+  google.protobuf.Int32Value Gender = 6;
+  optional google.protobuf.Timestamp BirthDate = 7;
+  optional string Email = 8;
+  optional string Address = 9;
+  optional string GsmNumber = 10;
+}
+
+message DealerCard {
+  int32 DealerCustomerId = 1;
+  string CustomerCode = 2;
+  string CardHolderFullName = 3;
+  string CardNumber = 4;
+  string ExpMonth = 5;
+  string ExpYear = 6;
+  string CardName = 7;
+}
+
+message Customer {
+  int32 DealerCustomerId = 1;
+  string CustomerCode = 2;
+  string Password = 3;
+  string FirstName = 4;
+  optional string LastName = 5;
+  google.protobuf.Int32Value Gender = 6;
+  optional google.protobuf.Timestamp BirthDate = 7;
+  optional string Email = 8;
+  optional string Address = 9;
+}
+
+message Card {
+  string CardToken = 1;
+  string CardName = 2;
+  string BankName = 3;
+  string CardNumberFirstSix = 4;
+  string CardNumberLastFour = 5;
+  string CardHolderFullName = 6;
+  string ExpMonth = 7;
+  string ExpYear = 8;
+}
+
+message GetCardsByCustomerRequest {
+  int32 DealerCustomerId = 1;
+  optional string CustomerCode = 2;
+}
+
+message GetCardsByCustomerResponse {
+  Customer DealerCustomer = 1;
+  int32 CardListCount = 2;
+  repeated Card CardList = 3;
+  string Error = 4;
+}
+
+message GetAccountPaymentsRequest {
+  string CustomerId = 1;
+  int32 PageIndex = 2;
+  int32 PageSize = 3;
+}
+
+message GetAccountPaymentsResponse {
+  repeated AccountPayment AccountPayments = 1;
+  int32 TotalCount = 2;
+  string Error = 3;
+}
+
+message AccountPayment {
+  string PaymentId = 1;
+  string PaymentDate = 2;
+  string InvoiceDate = 3;
+  string PaymentStatus = 4;
+  string PaymentAmount = 5;
+  string PaymentCurrency = 6;
+  optional string InvoiceUrl = 7;
+  string PaymentType = 8;
+  string PaymentCustomerId = 9;
+}

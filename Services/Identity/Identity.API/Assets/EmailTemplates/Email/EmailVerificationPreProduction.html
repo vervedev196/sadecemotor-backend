@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet"
+    />
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<table
+        width="640"
+        cellpadding="0"
+        cellspacing="0"
+        style="
+        font-family: Montserrat, Arial, Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      "
+>
+    <tbody>
+    <tr>
+        <td
+                width="640"
+                style="
+              padding: 16px;
+              width: 640px;
+              max-width: 640px;
+              box-sizing: border-box;
+            "
+        >
+            <table
+                    width="608"
+                    cellpadding="0"
+                    cellspacing="0"
+                    style="border: solid 1px #e9521d; border-radius: 10px"
+            >
+                <tr>
+                    <tbody>
+                    <!-- spacing -->
+                <tr>
+                    <td width="608" height="30" border="0"></td>
+                </tr>
+
+                <!-- logo -->
+                <tr>
+                    <td width="608">
+                        <table width="608" cellpadding="0" cellspacing="0">
+                            <tbody>
+                            <tr>
+                                <td width="166" height="32"></td>
+                                <td width="292" height="32">
+                                    <a href="https://sadecemotor.com">
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/logo.png"
+                                                width="292"
+                                                height="32"
+                                        />
+                                    </a>
+                                </td>
+                                <td width="160" height="32"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- spacing -->
+                <tr>
+                    <td width="608" height="52"></td>
+                </tr>
+
+                <!-- header -->
+                <tr>
+                    <td width="608">
+                        <table cellpadding="0" cellspacing="0" width="608">
+                            <tbody>
+                            <tr>
+                                <td width="55"></td>
+                                <td width="498" align="center">
+                                    <p
+                                            style="
+                                  margin: 0;
+                                  text-align: center;
+                                  font-size: 28px;
+                                  font-weight: 400;
+                                  color: #e9521d;
+                                  line-height: 115%;
+                                "
+                                    >
+                                        <!-- KULLANICI_ADI -->
+                                        Merhaba {{name}},<br />
+                                        <b style="font-weight: 600">
+                                            Üyeliğiniz Başarıyla Oluşturuldu!</b
+                                        >
+                                    </p>
+                                </td>
+                                <td width="55"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- spacing -->
+                <tr>
+                    <td width="608" height="36"></td>
+                </tr>
+
+                <!-- content -->
+
+                <tr>
+                    <td width="608">
+                        <table cellpadding="0" cellspacing="0" width="608">
+                            <tbody>
+                            <tr>
+                                <td width="55"></td>
+                                <td width="498">
+                                    <p
+                                            style="
+                                  font-size: 16px;
+                                  font-weight: 500;
+                                  line-height: 129%;
+                                  color: #606060;
+                                "
+                                    >
+                                        Hesabınızın
+                                        <span
+                                                style="
+                                    font-size: 16px;
+                                    font-weight: 500;
+                                    line-height: 129%;
+                                    color: #e9521d;
+                                  "
+                                        >güvenliğini sağlamak ve üyeliğinizi aktif
+                                  hale getirmek için</span
+                                        >
+                                        lütfen aşağıdaki butona tıklayarak e-posta
+                                        adresinizi doğrulayın.
+                                    </p>
+                                </td>
+
+                                <td width="55"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" height="20px"></td>
+                            </tr>
+                            <tr>
+                                <td width="55"></td>
+                                <td
+                                        width="498"
+                                        style="
+                                border: 1px solid #e9521d;
+                                border-radius: 10px;
+                                padding: 20px 0;
+                                display: flex;
+                                justify-content: center;
+                              "
+                                >
+                                    <!-- İÇERİK_GÖRSELİ -->
+                                    <svg
+                                            width="104"
+                                            height="86"
+                                            viewBox="0 0 104 86"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                                d="M83.9026 33.8825L44.504 7.54767C43.9645 7.18675 43.3304 6.99414 42.6818 6.99414C42.0332 6.99414 41.3991 7.18675 40.8596 7.54767L1.46103 33.8825C1.01127 34.1834 0.642585 34.591 0.387706 35.069C0.132827 35.5471 -0.000350479 36.0809 6.92695e-07 36.623V79.4172C6.92695e-07 81.1633 0.691819 82.8379 1.92326 84.0725C3.15471 85.3072 4.82491 86.0009 6.56643 86.0009H78.7972C80.5387 86.0009 82.2089 85.3072 83.4403 84.0725C84.6718 82.8379 85.3636 81.1633 85.3636 79.4172V36.623C85.364 36.0809 85.2308 35.5471 84.9759 35.069C84.721 34.591 84.3523 34.1834 83.9026 33.8825ZM29.8444 59.666L6.56643 76.1253V43.0133L29.8444 59.666ZM36.5627 62.9579H48.8009L72.042 79.4172H13.3216L36.5627 62.9579ZM55.5192 59.666L78.7972 43.0133V76.1253L55.5192 59.666ZM42.6818 14.2425L76.2978 36.7135L48.8009 56.3742H36.5709L9.07399 36.7135L42.6818 14.2425Z"
+                                                fill="#E9521D"
+                                        />
+                                        <circle
+                                                cx="76.0725"
+                                                cy="27.0725"
+                                                r="24.0725"
+                                                fill="white"
+                                                stroke="#E9521D"
+                                                stroke-width="6"
+                                        />
+                                        <path
+                                                d="M64.998 28.8759L72.9308 35.687L88.3789 18.459"
+                                                stroke="#E9521D"
+                                                stroke-width="6"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </td>
+                                <td width="55"></td>
+                            </tr>
+                            <tr id="sub-content">
+                                <td width="55"></td>
+                                <td width="498" style="padding-top: 20px">
+                                    Eğer bu işlemi gerçekleştiren siz değilseniz
+                                    <a
+                                            style="color: #e9521d"
+                                            href="mailto:destek@sadecemotor.com"
+                                    >destek@sadecemotor.com</a
+                                    >
+                                    adresine e-posta gönderebilirsiniz.
+                                </td>
+                                <td width="55"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- spacing -->
+                <tr>
+                    <td width="608" height="24"></td>
+                </tr>
+
+                <!-- buttons -->
+                <tr>
+                    <td width="608">
+                        <table cellpadding="0" cellspacing="0" width="608">
+                            <tbody>
+                            <!-- primary button -->
+                            <tr>
+                                <td width="55" height="48"></td>
+                                <td
+                                        width="498"
+                                        height="48"
+                                        style="background-color: #e9521d"
+                                >
+                                    <a
+                                            href="{{navigation_url}}"
+                                            style="
+                                  display: block;
+                                  width: 100%;
+                                  height: 100%;
+                                  background-color: #e9521d;
+                                  font-size: 15px;
+                                  font-weight: bold;
+                                  line-height: 48px;
+                                  text-align: center;
+                                  color: #ffffff;
+                                  text-decoration: none;
+                                "
+                                    >
+                                        E-Posta Adresimi Doğrula
+                                    </a>
+                                </td>
+                                <td width="55" height="48"></td>
+                            </tr>
+
+                            <!-- spacing -->
+                            <tr>
+                                <td colspan="3" height="12"></td>
+                            </tr>
+
+                            <!-- secondary button -->
+                            <tr>
+                                <td width="55" height="48"></td>
+                                <td
+                                        width="498"
+                                        height="48"
+                                        style="
+                                background-color: transparent;
+                                border: solid 1px #141c2c;
+                              "
+                                >
+                                    <a
+                                            id="home-page-link"
+                                            href="http://sadecemotor.com"
+                                            style="
+                                  display: block;
+                                  width: 100%;
+                                  height: 100%;
+                                  background-color: transparent;
+                                  font-size: 15px;
+                                  font-weight: 500;
+                                  line-height: 48px;
+                                  text-align: center;
+                                  color: #141c2c;
+                                  text-decoration: none;
+                                "
+                                    >
+                                        Ana Sayfayı Ziyaret Et
+                                    </a>
+                                </td>
+                                <td width="55" height="48"></td>
+                            </tr>
+
+                            <!-- spacing -->
+                            <tr>
+                                <td colspan="3" height="24"></td>
+                            </tr>
+
+                            <!-- support -->
+                            <tr>
+                                <td width="55" height="48"></td>
+                                <td
+                                        width="498"
+                                        height="48"
+                                        style="text-align: center"
+                                >
+                                    <a
+                                            href="mailto:destek@sadecemotor.com"
+                                            style="
+                                  font-size: 14px;
+                                  color: #606060;
+                                  font-weight: 400;
+                                  text-align: center;
+                                  text-decoration: none;
+                                "
+                                    >
+                                        Aklınıza takılan sorular için SSS sayfamızı
+                                        ziyaret edebilir veya
+                                        <b style="font-weight: 600"
+                                        >destek@sadecemotor.com</b
+                                        >’a mail atabilirsiniz.
+                                    </a>
+                                </td>
+                                <td width="55" height="48"></td>
+                            </tr>
+
+                            <!-- spacing -->
+                            <tr>
+                                <td colspan="3" height="48"></td>
+                            </tr>
+
+                            <tr>
+                                <td width="55" height="1"></td>
+                                <td
+                                        width="498"
+                                        height="1"
+                                        style="background-color: #e9521d"
+                                ></td>
+                                <td width="55" height="1"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- spacing -->
+                <tr>
+                    <td width="608" height="34"></td>
+                </tr>
+
+                <!-- footer -->
+                <tr>
+                    <td width="608">
+                        <table width="608" cellspacing="0" cellpadding="0">
+                            <!-- app links -->
+                            <tr>
+                                <td width="55"></td>
+                                <td
+                                        width="498"
+                                        align="center"
+                                        style="
+                              text-align: center;
+                              line-height: 1;
+                              font-size: 0;
+                            "
+                                >
+                                    <a
+                                            href="https://apps.apple.com/tr/app/sadecemotor/id6572301050"
+                                            style="
+                                text-decoration: none;
+                                line-height: 1;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/appstore.png"
+                                                width="113px"
+                                                height="38px"
+                                                style="margin-right: 12px"
+                                        />
+                                    </a>
+
+                                    <a
+                                            href="https://play.google.com/store/apps/details?id=com.sadecemotor.app"
+                                            style="
+                                text-decoration: none;
+                                line-height: 1;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/googleplay.png"
+                                                width="127"
+                                                height="38px"
+                                        />
+                                    </a>
+                                </td>
+                                <td width="55"></td>
+                            </tr>
+
+                            <!-- spacing -->
+                            <tr>
+                                <td colspan="3" height="20"></td>
+                            </tr>
+
+                            <!-- quick links -->
+                            <tr>
+                                <td width="55"></td>
+                                <td
+                                        width="498"
+                                        align="center"
+                                        style="
+                              text-align: center;
+                              line-height: 1;
+                              font-size: 0;
+                            "
+                                >
+                                    <a
+                                            href="http://sadecemotor.com"
+                                            style="
+                                text-decoration: underline;
+                                line-height: 1;
+                                display: inline-block;
+                                font-size: 12px;
+                                line-height: 16px;
+                                color: #606060;
+                                margin-right: 24px;
+                              "
+                                    >
+                                        Websitesi
+                                    </a>
+
+                                    <a
+                                            href="https://www.sadecemotor.com/sss"
+                                            style="
+                                text-decoration: underline;
+                                line-height: 1;
+                                display: inline-block;
+                                font-size: 12px;
+                                line-height: 16px;
+                                color: #606060;
+                                margin-right: 24px;
+                              "
+                                    >
+                                        SSS
+                                    </a>
+                                    <a
+                                            href="https://www.sadecemotor.com/sozlesmeler/gizlilik-politikasi"
+                                            style="
+                                text-decoration: underline;
+                                line-height: 1;
+                                display: inline-block;
+                                font-size: 12px;
+                                line-height: 16px;
+                                color: #606060;
+                              "
+                                    >
+                                        Gizlilik Politakası
+                                    </a>
+                                </td>
+                                <td width="55"></td>
+                            </tr>
+
+                            <!-- spacing -->
+                            <tr>
+                                <td colspan="3" height="20"></td>
+                            </tr>
+
+                            <!-- social links -->
+                            <tr>
+                                <td width="55"></td>
+                                <td
+                                        width="498"
+                                        align="center"
+                                        style="
+                              text-align: center;
+                              line-height: 1;
+                              font-size: 0;
+                            "
+                                >
+                                    <a
+                                            href="https://www.instagram.com/sadecemotor"
+                                            style="
+                                line-height: 1;
+                                text-decoration: none;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/instagram.png"
+                                                width="32"
+                                                height="32"
+                                                style="margin-right: 12px"
+                                        />
+                                    </a>
+
+                                    <a
+                                            href="https://www.facebook.com/sdcmtr"
+                                            style="
+                                line-height: 1;
+                                text-decoration: none;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/facebook.png"
+                                                width="32"
+                                                height="32"
+                                                style="margin-right: 12px"
+                                        />
+                                    </a>
+
+                                    <a
+                                            href="https://www.linkedin.com/company/sadecemotortr/"
+                                            style="
+                                line-height: 1;
+                                text-decoration: none;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/linkedin.png"
+                                                width="32"
+                                                height="32"
+                                                style="margin-right: 12px"
+                                        />
+                                    </a>
+
+                                    <a
+                                            href="https://www.youtube.com/@sadecemotorcom"
+                                            style="
+                                line-height: 1;
+                                text-decoration: none;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/youtube.png"
+                                                width="32"
+                                                height="32"
+                                                style="margin-right: 12px"
+                                        />
+                                    </a>
+
+                                    <a
+                                            href="https://www.tiktok.com/@sadecemotorcom"
+                                            style="
+                                line-height: 1;
+                                text-decoration: none;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/tiktok.png"
+                                                width="32"
+                                                height="32"
+                                                style="margin-right: 12px"
+                                        />
+                                    </a>
+
+                                    <a
+                                            href="https://x.com/sadecemotorcom"
+                                            style="
+                                line-height: 1;
+                                text-decoration: none;
+                                display: inline-block;
+                              "
+                                    >
+                                        <img
+                                                src="https://cdn.sadecemotor.com/public/images/mailing/x.png"
+                                                width="32"
+                                                height="32"
+                                        />
+                                    </a>
+                                </td>
+                                <td width="55"></td>
+                            </tr>
+
+                            <!-- spacing -->
+                            <tr>
+                                <td colspan="3" height="38"></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+    </tbody>
+    </tr>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

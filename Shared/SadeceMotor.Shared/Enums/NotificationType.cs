@@ -1,0 +1,30 @@
+namespace SadeceMotor.Shared.Enums;
+
+public enum NotificationType
+{
+    ClassifiedAdPriceChanged,
+    ClassifiedAdInReview,
+    ClassifiedAdApproved,
+    ClassifiedAdRemoved,
+    ClassifiedAdRejected,
+    ClassifiedAdPublicationExpiring,
+    ClassifiedAdViewCount,
+    ClassifiedAdFavoriteCount,
+    ClassifiedAdNewMessage,
+    AccelerateClassifiedAd,
+    ClassifiedAdUpdated,
+    ClassifiedAdCreated,
+    CommunityJoinRequestRejected,
+    CommunityJoinRequestApproved,
+    CommunityJoined,
+    LeftFromCommunity,
+    PostShared,
+    PostLiked,
+    PostCommented,
+    JoinedEvent,
+    LeftFromEvent,
+    ConversationMessageReceived,
+    FriendshipRequested,
+    OnlineCourseUrlReady,
+    ClassifiedAdCompleted,
+}
